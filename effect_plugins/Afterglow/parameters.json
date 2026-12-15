@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Amp-Afterglow",
+  "version": "0.1.0",
+  "kind": "effect",
+  "parameters": [
+    {
+      "id": "input",
+      "name": "Input",
+      "description": "Trim before voicing and gate.",
+      "type": "float",
+      "default": 0,
+      "min": -24,
+      "max": 24,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB"
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "description": "Final wet output level.",
+      "type": "float",
+      "default": 0,
+      "min": -36,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB"
+    },
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "description": "Listen to latency-aligned dry input.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "voice",
+      "name": "Voicing",
+      "description": "JM clears low mids. JG adds body and tames attack.",
+      "type": "choice",
+      "default": 1,
+      "choices": [
+        "Normal",
+        "JM",
+        "JG"
+      ]
+    },
+    {
+      "id": "route",
+      "name": "Routing",
+      "description": "Single uses A. Parallel blends A and B. Stereo sends left to A, right to B.",
+      "type": "choice",
+      "default": 1,
+      "choices": [
+        "Single",
+        "Parallel",
+        "Stereo"
+      ]
+    },
+    {
+      "id": "blend",
+      "name": "Amp Blend",
+      "description": "Balance from A to B. In Stereo this trims the opposite side.",
+      "type": "float",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "mass",
+      "name": "Mass",
+      "description": "Increase depth and low-frequency weight.",
+      "type": "float",
+      "default": 52,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "density",
+      "name": "Density",
+      "description": "Push interstage saturation and compression.",
+      "type": "float",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "description": "Soften bright distortion and speaker edges.",
+      "type": "float",
+      "default": 54,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "clarity",
+      "name": "Clarity",
+      "description": "Reduce low-end drive and blend back pick detail.",
+      "type": "float",
+      "default": 42,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "space",
+      "name": "Room Type",
+      "description": "Select the reflection pattern and decay.",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "Studio",
+        "Bedroom",
+        "Garage",
+        "Warehouse"
+      ]
+    },
+    {
+      "id": "room",
+      "name": "Room",
+      "description": "Increase the stereo room return.",
+      "type": "float",
+      "default": 22,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "description": "Raise the gentle downward expansion threshold. Minimum turns it off.",
+      "type": "float",
+      "default": -90,
+      "min": -90,
+      "max": -30,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB"
+    },
+    {
+      "id": "cabMode",
+      "name": "Cab Mode",
+      "description": "User IR replaces both cabs when loaded. Direct skips cabs.",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "Built-in",
+        "User IR",
+        "Direct"
+      ]
+    },
+    {
+      "id": "crescendo",
+      "name": "Crescendo",
+      "description": "Morph between scenes I and II. Click either endpoint to edit it.",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aChannel",
+      "name": "A Channel",
+      "description": "Select the preamp and power stage.",
+      "type": "choice",
+      "default": 1,
+      "choices": [
+        "Glass",
+        "Bloom",
+        "Wall",
+        "Eclosion"
+      ]
+    },
+    {
+      "id": "aGain",
+      "name": "A Gain",
+      "description": "Increase preamp drive.",
+      "type": "float",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aBass",
+      "name": "A Bass",
+      "description": "Increase low shelf.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aMid",
+      "name": "A Middle",
+      "description": "Increase midrange body.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aTreble",
+      "name": "A Treble",
+      "description": "Increase upper mids and treble.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aChime",
+      "name": "A Chime",
+      "description": "Add upper harmonics and pick sparkle.",
+      "type": "float",
+      "default": 52,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aBloom",
+      "name": "A Bloom",
+      "description": "Deepen power supply sag and slow recovery.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aMaster",
+      "name": "A Master",
+      "description": "Drive the power stage and speaker.",
+      "type": "float",
+      "default": 54,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aLevel",
+      "name": "A Level",
+      "description": "Adjust rig level after saturation. Zero mutes.",
+      "type": "float",
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aCab",
+      "name": "A Cabinet",
+      "description": "Select the speaker and enclosure.",
+      "type": "choice",
+      "default": 2,
+      "choices": [
+        "Crystal 212",
+        "Silver 212",
+        "Blue 212",
+        "Velvet 412",
+        "Monolith 412",
+        "Glacier 412"
+      ]
+    },
+    {
+      "id": "aMic1",
+      "name": "A Mic 1",
+      "description": "Select microphone response.",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "D57",
+        "D421",
+        "R121",
+        "C414"
+      ]
+    },
+    {
+      "id": "aMic2",
+      "name": "A Mic 2",
+      "description": "Select microphone response.",
+      "type": "choice",
+      "default": 2,
+      "choices": [
+        "D57",
+        "D421",
+        "R121",
+        "C414"
+      ]
+    },
+    {
+      "id": "aEdge1",
+      "name": "A Position 1",
+      "description": "Move from centre to cone edge.",
+      "type": "float",
+      "default": 32,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aEdge2",
+      "name": "A Position 2",
+      "description": "Move from centre to cone edge.",
+      "type": "float",
+      "default": 58,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aDist1",
+      "name": "A Distance 1",
+      "description": "Increase distance and reduce proximity bass.",
+      "type": "float",
+      "default": 12,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aDist2",
+      "name": "A Distance 2",
+      "description": "Increase distance and reduce proximity bass.",
+      "type": "float",
+      "default": 31,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aInvert",
+      "name": "A Invert",
+      "description": "Reverse the polarity of mic 2.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "aMix",
+      "name": "A Mic Mix",
+      "description": "Crossfade from mic 1 to mic 2.",
+      "type": "float",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bChannel",
+      "name": "B Channel",
+      "description": "Select the preamp and power stage.",
+      "type": "choice",
+      "default": 2,
+      "choices": [
+        "Glass",
+        "Bloom",
+        "Wall",
+        "Eclosion"
+      ]
+    },
+    {
+      "id": "bGain",
+      "name": "B Gain",
+      "description": "Increase preamp drive.",
+      "type": "float",
+      "default": 51,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bBass",
+      "name": "B Bass",
+      "description": "Increase low shelf.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bMid",
+      "name": "B Middle",
+      "description": "Increase midrange body.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bTreble",
+      "name": "B Treble",
+      "description": "Increase upper mids and treble.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bChime",
+      "name": "B Chime",
+      "description": "Add upper harmonics and pick sparkle.",
+      "type": "float",
+      "default": 52,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bBloom",
+      "name": "B Bloom",
+      "description": "Deepen power supply sag and slow recovery.",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bMaster",
+      "name": "B Master",
+      "description": "Drive the power stage and speaker.",
+      "type": "float",
+      "default": 54,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bLevel",
+      "name": "B Level",
+      "description": "Adjust rig level after saturation. Zero mutes.",
+      "type": "float",
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bCab",
+      "name": "B Cabinet",
+      "description": "Select the speaker and enclosure.",
+      "type": "choice",
+      "default": 3,
+      "choices": [
+        "Crystal 212",
+        "Silver 212",
+        "Blue 212",
+        "Velvet 412",
+        "Monolith 412",
+        "Glacier 412"
+      ]
+    },
+    {
+      "id": "bMic1",
+      "name": "B Mic 1",
+      "description": "Select microphone response.",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "D57",
+        "D421",
+        "R121",
+        "C414"
+      ]
+    },
+    {
+      "id": "bMic2",
+      "name": "B Mic 2",
+      "description": "Select microphone response.",
+      "type": "choice",
+      "default": 2,
+      "choices": [
+        "D57",
+        "D421",
+        "R121",
+        "C414"
+      ]
+    },
+    {
+      "id": "bEdge1",
+      "name": "B Position 1",
+      "description": "Move from centre to cone edge.",
+      "type": "float",
+      "default": 32,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bEdge2",
+      "name": "B Position 2",
+      "description": "Move from centre to cone edge.",
+      "type": "float",
+      "default": 58,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bDist1",
+      "name": "B Distance 1",
+      "description": "Increase distance and reduce proximity bass.",
+      "type": "float",
+      "default": 12,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bDist2",
+      "name": "B Distance 2",
+      "description": "Increase distance and reduce proximity bass.",
+      "type": "float",
+      "default": 31,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bInvert",
+      "name": "B Invert",
+      "description": "Reverse the polarity of mic 2.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "bMix",
+      "name": "B Mic Mix",
+      "description": "Crossfade from mic 1 to mic 2.",
+      "type": "float",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "blendEnd",
+      "name": "Amp Blend II",
+      "description": "Scene II. Balance from A to B. In Stereo this trims the opposite side.",
+      "type": "float",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "massEnd",
+      "name": "Mass II",
+      "description": "Scene II. Increase depth and low-frequency weight.",
+      "type": "float",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "densityEnd",
+      "name": "Density II",
+      "description": "Scene II. Push interstage saturation and compression.",
+      "type": "float",
+      "default": 78,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "velvetEnd",
+      "name": "Velvet II",
+      "description": "Scene II. Soften bright distortion and speaker edges.",
+      "type": "float",
+      "default": 49,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "clarityEnd",
+      "name": "Clarity II",
+      "description": "Scene II. Reduce low-end drive and blend back pick detail.",
+      "type": "float",
+      "default": 36,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "roomEnd",
+      "name": "Room II",
+      "description": "Scene II. Increase the stereo room return.",
+      "type": "float",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aGainEnd",
+      "name": "A Gain II",
+      "description": "Scene II. Increase preamp drive.",
+      "type": "float",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "aMasterEnd",
+      "name": "A Master II",
+      "description": "Scene II. Drive the power stage and speaker.",
+      "type": "float",
+      "default": 69,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bGainEnd",
+      "name": "B Gain II",
+      "description": "Scene II. Increase preamp drive.",
+      "type": "float",
+      "default": 78,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    },
+    {
+      "id": "bMasterEnd",
+      "name": "B Master II",
+      "description": "Scene II. Drive the power stage and speaker.",
+      "type": "float",
+      "default": 74,
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%"
+    }
+  ]
+}
