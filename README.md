@@ -2,7 +2,9 @@
 
 Melancholy Dolphin · 0.1.0 · Windows x64 · VST3 / Standalone
 
-为 Jazzmaster、Jaguar 和前置单块设计的立体声吉他箱头与箱体模拟。四个箱头、六个箱体和四种话筒均采用原创算法，内置声音没有使用第三方采样或硬件实测 IR。面板的花朵和雪山来自原创生成图像，[美术提示词](effect_plugins/Afterglow/Assets/Art.md)随源码提供。
+**[下载 Windows x64 安装包（v0.1.0，24.4 MiB）](https://github.com/SadBigDolphin/Amp-Afterglow/releases/download/v0.1.0/Amp-Afterglow-0.1.0-Windows-x64.zip)**
+
+为 Jazzmaster、Jaguar 和前置单块设计的立体声吉他箱头与箱体模拟。四个箱头、六个箱体和四种话筒均采用原创算法，内置声音没有使用第三方采样或硬件实测 IR。
 
 ![Amp-Afterglow 主面板](docs/Afterglow.png)
 
@@ -10,7 +12,7 @@ Melancholy Dolphin · 0.1.0 · Windows x64 · VST3 / Standalone
 
 ## 开始演奏
 
-1. 从源码构建后，在 Release 输出目录找到插件。将整个 `Amp-Afterglow.vst3` 文件夹复制到 `C:\Program Files\Common Files\VST3`，在 FL Studio 重新扫描插件，加载到吉他 Mixer 轨道。也可以打开 `Amp-Afterglow.exe`，在音频设置中选择声卡，调低监听音量并确认输入路由后再解除静音。
+1. 下载并解压安装包。将整个 `Amp-Afterglow.vst3` 文件夹复制到 `C:\Program Files\Common Files\VST3`，在 FL Studio 重新扫描插件，加载到吉他 Mixer 轨道。也可以打开 `Amp-Afterglow.exe`，在音频设置中选择声卡，调低监听音量并确认输入路由后再解除静音。
 2. 单把吉他接声卡的乐器输入。选择单声道输入或将同一 DI 送到左右两侧。用 INPUT 调到重拨峰值约 −12 dBFS，OUTPUT 控制最终音量。电源按钮切换延迟补偿旁通。请先用较低音量切换预设，失真通道的平均响度通常更高。
 3. VOICING 默认 JM，稍微减弱低中频。Jaguar 可以先试 JG，增强琴身感、缓和拨片的高频。用双线圈、前置 Fuzz 或已经明显染色的单块时也可以试 Normal。GATE 默认关闭，向右抬高向下扩展的阈值。长混响和弱音段落建议先保持关闭。
 4. 在顶部点预设名或左右箭头。预设会载入两台箱头、内置箱体和渐强两端的设置，保留输入、输出、Voicing、Gate、电源和已导入的 IR 文件。上下或左右拖动旋钮，双击恢复默认值。窗口支持等比缩放。
