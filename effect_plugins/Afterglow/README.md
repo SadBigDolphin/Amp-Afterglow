@@ -2,7 +2,9 @@
 
 Melancholy Dolphin · 0.1.0 · Windows x64 · VST3 / Standalone
 
-为 Jazzmaster、Jaguar 和前置单块设计的立体声吉他箱头与箱体模拟。四个箱头、六个箱体和四种话筒均采用原创算法，内置声音没有使用第三方采样或硬件实测 IR。面板的花朵和雪山来自原创生成图像，[美术提示词](Assets/Art.md)随源码提供。
+**[下载 Windows x64 安装包（v0.1.0，24.4 MiB）](https://github.com/SadBigDolphin/Amp-Afterglow/releases/download/v0.1.0/Amp-Afterglow-0.1.0-Windows-x64.zip)**
+
+为 Jazzmaster、Jaguar 和前置单块设计的立体声吉他箱头与箱体模拟。四个箱头、六个箱体和四种话筒均采用原创算法，内置声音没有使用第三方采样或硬件实测 IR。
 
 ## 开始演奏
 
