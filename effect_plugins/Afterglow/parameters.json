@@ -733,6 +733,7 @@
       "step": 0.1,
       "skew": 1,
       "unit": "%"
-    }
+    },
+    {"id":"oversampling","name":"Oversampling","description":"Run both amps at host rate or 4x.","type":"choice","default":0,"choices":["Off","4x"]}
   ]
 }

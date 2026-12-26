@@ -99,6 +99,7 @@ static void preview(Processor& p,File out)
             if(auto* b=dynamic_cast<TextButton*>(c); b && b->getName()==text) { b->onClick(); return; }
         check(false,"Missing button "+text);
     };
+    check(p.value(glow::oversampling)==0,"Oversampling starts off");
     snapshot("Afterglow");
     click("AMP B"); click("ECLOSION"); click("MICS"); click("II");
     check(p.value(glow::bChannel)==3 && p.value(glow::crescendo)==100,"Head or scene");
@@ -131,6 +132,8 @@ static void preview(Processor& p,File out)
     p.setStateInformation(saved.getData(),(int)saved.getSize());
     check(p.value(glow::aGain)==15 && p.value(glow::mass)==52,"Old state");
     p.applyPreset(0);
+    check(p.value(glow::oversampling)==1,"Legacy 4x and preset recall");
+    set(p,"oversampling",0);
     std::cout<<"UI and old state OK"<<std::endl;
 }
 static constexpr int rate=48000;
@@ -194,6 +197,7 @@ static void automation()
     {
         for(auto* p:{&a,&b})
         {
+            set(*p,"oversampling",step%2);
             set(*p,"crescendo",step%2?100:0);
             set(*p,"aGain",90.f-step);
             set(*p,"aChannel",step%4);

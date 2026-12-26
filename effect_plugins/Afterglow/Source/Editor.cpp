@@ -29,7 +29,7 @@ class Panel final : public Component, private Timer
     int mapped(int key) const
     {
         if(end)
-            for(int i=0;i<count-endBlend;++i) if(key==morphKeys[i]) return endBlend+i;
+            for(int i=0;i<oversampling-endBlend;++i) if(key==morphKeys[i]) return endBlend+i;
         return key;
     }
     int offset() const { return rig*stride; }
@@ -76,6 +76,7 @@ class Panel final : public Component, private Timer
             dial(aMix+s,958,462);
         }
         load.setVisible(page!=0); phase.setVisible(page!=0);
+        menu(oversampling,809,11,69);
         menu(voice,31,584); menu(route,31,654);
         for(int i=0;i<4;++i) dial(mass+i,301+i*115,628);
         menu(aCab+s,744,584,175); menu(roomType,744,654,175);
@@ -193,6 +194,7 @@ public:
     {
         auto tint=finish.tint;
         g.fillAll(ink);
+        print(g,"OS",778,10,30,35,14,ash);
         // Engraved flower mark.
         g.setColour(tint);
         for(int i=0;i<8;++i)

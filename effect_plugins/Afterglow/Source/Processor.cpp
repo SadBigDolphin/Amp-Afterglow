@@ -50,7 +50,7 @@ void Processor::applyPreset(int index)
             v[s+aMix]=h==3?40.f:56.f;
         }
     }
-    for(int j=route;j<count;++j) if(j!=gate) change(j,v[j]);
+    for(int j=route;j<count;++j) if(j!=gate && j!=oversampling) change(j,v[j]);
     patch=index;
 }
 
@@ -149,7 +149,7 @@ void Processor::processChunk(Block block)
     {
         auto& v=curves[i];
         for(int j=0;j<count;++j) v[j]=ramps[j].getNextValue();
-        for(int j=0;j<count-endBlend;++j)
+        for(int j=0;j<oversampling-endBlend;++j)
         {
             int key=morphKeys[j];
             v[key]=v[crescendo]>=1.f ? v[endBlend+j] : lerpf(v[key],v[endBlend+j],v[crescendo]);
@@ -274,7 +274,7 @@ void Processor::setStateInformation(const void* data,int size)
     {
         auto child=tree.getChildWithProperty("id",s.id);
         if(!child.isValid())
-            tree.appendChild(ValueTree("PARAM",{{"id",s.id},{"value",s.initial}}),nullptr);
+            tree.appendChild(ValueTree("PARAM",{{"id",s.id},{"value",s.id==specs[oversampling].id ? 1.f : s.initial}}),nullptr);
         else if(!std::isfinite((float)child["value"])) return;
     }
     state.replaceState(tree);

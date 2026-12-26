@@ -187,31 +187,65 @@ struct Rig
 {
     dsp::Oversampling<float> os{2,2,dsp::Oversampling<float>::filterHalfBandFIREquiripple,true,true};
     AudioBuffer<float> head,cab;
-    Head amps[2];
-    Head::Coeff k;
+    Head amps[2], native[2];
+    Head::Coeff k, host;
+    AudioBuffer<float> pad;
+    int pos=0;
+    bool wasOn=false, wasOff=false;
     Cabinets speakers[2];
     void prepare(float sr,int size)
     {
-        os.initProcessing(size); k.prepare(sr*4);
+        os.initProcessing(size); k.prepare(sr*4); host.prepare(sr);
+        pad.setSize(2,roundToInt(os.getLatencyInSamples()));
         head.setSize(2,size); cab.setSize(2,size);
         for(auto& c:speakers) c.prepare(sr);
     }
     void reset(int box)
     {
-        os.reset();
-        for(auto& a:amps) a={};
+        wasOn=wasOff=false;
         for(auto& c:speakers) c.reset(box);
     }
     void render(Block in,const Values* curves,int s,int box)
     {
-        auto up=os.processSamplesUp(in);
-        for(size_t c=0;c<in.getNumChannels();++c)
+        const int n=(int)in.getNumSamples();
+        const bool on=curves[0][oversampling]>0 || curves[n-1][oversampling]>0;
+        const bool off=curves[0][oversampling]<1 || curves[n-1][oversampling]<1;
+        if(on)
         {
-            float* p=up.getChannelPointer(c);
-            for(size_t i=0;i<up.getNumSamples();++i) p[i]=amps[c].run(p[i],curves[i/4],s,k);
+            if(!wasOn)
+            {
+                os.reset();
+                for(auto& a:amps) a={};
+            }
+            auto up=os.processSamplesUp(in);
+            for(size_t c=0;c<in.getNumChannels();++c)
+            {
+                float* p=up.getChannelPointer(c);
+                for(size_t i=0;i<up.getNumSamples();++i) p[i]=amps[c].run(p[i],curves[i/4],s,k);
+            }
+            auto down=Block(head).getSubsetChannelBlock(0,in.getNumChannels()).getSubBlock(0,in.getNumSamples());
+            os.processSamplesDown(down);
         }
-        auto down=Block(head).getSubsetChannelBlock(0,in.getNumChannels()).getSubBlock(0,in.getNumSamples());
-        os.processSamplesDown(down);
+        if(off)
+        {
+            if(!wasOff)
+            {
+                pad.clear(); pos=0;
+                for(auto& a:native) a={};
+            }
+            for(int i=0;i<n;++i)
+            {
+                for(int c=0;c<(int)in.getNumChannels();++c)
+                {
+                    float x=native[c].run(in.getChannelPointer(c)[i],curves[i],s,host);
+                    std::swap(x,pad.getWritePointer(c)[pos]);
+                    auto& y=head.getWritePointer(c)[i];
+                    y=on ? lerpf(x,y,curves[i][oversampling]) : x;
+                }
+                if(++pos==pad.getNumSamples()) pos=0;
+            }
+        }
+        wasOn=on; wasOff=off;
         for(int c=0;c<(int)in.getNumChannels();++c)
         {
             speakers[c].select(box);

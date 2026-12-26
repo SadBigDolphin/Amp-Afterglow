@@ -1,8 +1,10 @@
 # Amp-Afterglow
 
+**v0.1.0-r2** · 新实例的过采样默认 **Off**。顶栏新增 OS 菜单，可在 Off 和 4× 之间切换，同时控制 A、B 两路箱头。旧工程沿用 4×。加载已有工程会恢复原有设置，切换档位不改变插件延迟。
+
 Melancholy Dolphin · 0.1.0 · Windows x64 · VST3 / Standalone
 
-**[下载 Windows x64 安装包（v0.1.0，24.4 MiB）](https://github.com/SadBigDolphin/Amp-Afterglow/releases/download/v0.1.0/Amp-Afterglow-0.1.0-Windows-x64.zip)**
+**[下载 Windows x64 安装包（v0.1.0-r2）](https://github.com/SadBigDolphin/Amp-Afterglow/releases/download/v0.1.0-r2/Amp-Afterglow-0.1.0-r2-Windows-x64.zip)**
 
 为 Jazzmaster、Jaguar 和前置单块设计的立体声吉他箱头与箱体模拟。四个箱头、六个箱体和四种话筒均采用原创算法，内置声音没有使用第三方采样或硬件实测 IR。
 
@@ -46,7 +48,7 @@ CAB SOURCE 同时控制两路。Built-in 使用各自的箱体与双麦，Direct
 
 `Afterglow.wav` 以 48 kHz、24 bit 依次播放 Sea Glass、Strawberry Haze、Cathedral of Sound、Winter Burial、First Light，每段 6 秒。最后一段将 Crescendo 从 0 推满。每段分别调整增益以便比较，原始素材 `Synthetic DI.wav` 为同一段双轨合成拨弦，未使用实录吉他或外部效果。
 
-处理器支持单声道和立体声，箱头固定 4 倍过采样，报告 61 个采样点延迟，48 kHz 时约 1.27 ms。使用 JUCE 测试宿主核对 VST3 的参数、状态、自动化和音频。未在 FL Studio 内实测，也未用实琴或外部硬件校准。
+处理器支持单声道和立体声，顶栏 OS 可选 Off（默认）或 4×，同时控制 A、B 两路箱头，报告 61 个采样点延迟，48 kHz 时约 1.27 ms。使用 JUCE 测试宿主核对 VST3 的参数、状态、自动化和音频。未在 FL Studio 内实测，也未用实琴或外部硬件校准。
 
 ## 从工作区根目录构建
 

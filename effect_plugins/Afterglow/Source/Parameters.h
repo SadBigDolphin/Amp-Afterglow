@@ -14,11 +14,11 @@ enum Key
     bChannel, bGain, bBass, bMid, bTreble, bChime, bBloom, bMaster, bLevel, bCab, bMic1, bMic2,
     bEdge1, bEdge2, bDist1, bDist2, bInvert, bMix,
     endBlend, endMass, endDensity, endVelvet, endClarity, endRoom,
-    endGainA, endMasterA, endGainB, endMasterB, count
+    endGainA, endMasterA, endGainB, endMasterB, oversampling, count
 };
 constexpr int stride = bChannel - aChannel;
 constexpr int morphKeys[]{blend,mass,density,velvet,clarity,room,aGain,aMaster,bGain,bMaster};
-static_assert(std::size(morphKeys)==count-endBlend);
+static_assert(std::size(morphKeys)==oversampling-endBlend);
 using Values = std::array<float,count>;
 
 struct Spec
@@ -84,7 +84,7 @@ inline const auto specs = []
         flag(aInvert+offset,prefix+"Invert",label+"Invert","Reverse the polarity of mic 2.");
         knob(aMix,"Mix","Mic Mix",45,"Crossfade from mic 1 to mic 2.");
     }
-    for(int i=0;i<count-endBlend;++i)
+    for(int i=0;i<oversampling-endBlend;++i)
     {
         auto& s=p[endBlend+i];
         s=p[morphKeys[i]];
@@ -92,6 +92,7 @@ inline const auto specs = []
         constexpr float end[]{80,70,78,49,36,40,60,69,78,74};
         s.initial=end[i];
     }
+    option(oversampling,"oversampling","Oversampling","Run both amps at host rate or 4x.",{"Off","4x"});
     return p;
 }();
 
